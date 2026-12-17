@@ -857,6 +857,7 @@ export function Footer() {
 
         <div className="mt-[clamp(56px,8vw,96px)] flex flex-col gap-2 border-t border-oat/[.12] pb-[clamp(72px,9vw,96px)] pt-7 text-[14px] text-oat-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
           <p className="m-0">&copy; {new Date().getFullYear()} You Had Me @ Boba &middot; Collierville, Tennessee</p>
+          <p className="m-0">Design sample, not the official website</p>
         </div>
       </div>
 
