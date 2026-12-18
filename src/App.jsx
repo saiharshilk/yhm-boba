@@ -8,11 +8,10 @@ import { Gallery, Footer } from "./components/GalleryAndFooter.jsx";
 import OurStory from "./components/OurStory.jsx";
 import Showcase from "./components/Showcase.jsx";
 import Toast from "./components/Toast.jsx";
-import IntroSeal from "./components/IntroSeal.jsx";
 import ReceiptModal from "./components/ReceiptModal.jsx";
 import CounterTicket from "./components/CounterTicket.jsx";
-import { reduceMotion, finePointer, shopIsOpen } from "./data.js";
-import { initSmoothScroll, scrollToTarget } from "./scroll.js";
+import { reduceMotion, finePointer, shopIsOpen, SHOP } from "./data.js";
+import { phoneClick } from "./ui/phone.js";
 import { sfx, setSound, onSoundChange } from "./sfx.js";
 import OrderBag from "./order/OrderBag.jsx";
 import { useBag, bagActions, bagCount } from "./order/store.js";
@@ -202,30 +201,31 @@ function useMagnetic() {
   }, []);
 }
 
-/* ---------------------------------------------------------------- in-page links: smooth scroll that respects reduced motion */
-function useAnchorScroll() {
-  useEffect(() => {
-    const onClick = (e) => {
-      const a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
-      if (!a) return;
-      const id = a.getAttribute("href").slice(1);
-      const target = id ? document.getElementById(id) : null;
-      if (!target) return;
-      e.preventDefault();
-      scrollToTarget(id === "top" ? 0 : target);
-      history.replaceState(null, "", "#" + id);
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
+/* ---------------------------------------------------------------- phone action bar
+   Phones hide the section links, so the four things people come for sit in the thumb zone. */
+function MobileBar() {
+  return (
+    <nav className="mbar" aria-label="Quick actions">
+      <a href={`tel:${SHOP.tel}`} onClick={phoneClick}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>Call
+      </a>
+      <a href={SHOP.maps} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Directions
+      </a>
+      <a href="#menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h10" /></svg>Menu
+      </a>
+      <a href="#lab" className="mbar-main">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>Order
+      </a>
+    </nav>
+  );
 }
 
 export default function App() {
   useMagnetic();
-  useAnchorScroll();
-  useEffect(() => initSmoothScroll(), []);
   useEffect(() => {
-    // pinned sections measure after web fonts settle
+    // scroll-linked effects measure after web fonts settle
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
     const t = setTimeout(() => ScrollTrigger.refresh(), 600);
     return () => clearTimeout(t);
@@ -247,11 +247,11 @@ export default function App() {
         <ScribbleWall />
       </main>
       <Footer />
+      <MobileBar />
       <OrderBag />
       <ReceiptModal />
       <CounterTicket />
       <Toast />
-      <IntroSeal />
     </>
   );
 }

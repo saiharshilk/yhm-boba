@@ -77,14 +77,14 @@ export default function HeroCup() {
     if (lab) scrollToTarget(lab);
   };
 
-  // scroll-linked cup progress (pin) on tablets and up
+  // scroll-linked cup progress on tablets and up (no pin: the page keeps scrolling while the cup tips)
   useEffect(() => {
     if (reduceMotion()) return;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 768px)", () => {
       const st = ScrollTrigger.create({
         trigger: sectionRef.current, start: "top top", end: () => "+=" + Math.round(window.innerHeight * 0.6),
-        pin: true, scrub: true, invalidateOnRefresh: true, onUpdate: (self) => { prog.current = self.progress; },
+        scrub: true, invalidateOnRefresh: true, onUpdate: (self) => { prog.current = self.progress; },
       });
       return () => { st.kill(); prog.current = 0; };
     });
@@ -114,7 +114,7 @@ export default function HeroCup() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ paused: !getUI().introDone });
       tl.from(".hc-ch", { yPercent: 115, rotate: 5, duration: 1.05, ease: "power4.out", stagger: 0.04 }, 0.1);
-      tl.from(".hc-fade", { y: 18, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12 }, 0.7);
+      tl.from(".hc-fade", { y: 12, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.06 }, 0.25);
       // wait for the "pierce the seal" intro to finish before the headline lands
       if (!getUI().introDone) off = subscribeUI(() => { if (getUI().introDone) { off(); tl.play(0); } });
       const mm = gsap.matchMedia();
@@ -145,8 +145,8 @@ export default function HeroCup() {
       `}</style>
 
       {/* playful boba stickers */}
-      <span aria-hidden="true" className="sticker sticker-pink hc-fade pointer-events-none absolute z-[2] max-[859px]:right-[5%] max-[859px]:bottom-[30%] min-[860px]:right-[38%] min-[860px]:top-[22%]" style={{ "--r": "-8deg" }}>Fresh pearls</span>
-      <span aria-hidden="true" className="sticker sticker-matcha hc-fade pointer-events-none absolute z-[2] max-[859px]:left-[6%] max-[859px]:bottom-[6%] min-[860px]:right-[6%] min-[860px]:bottom-[16%]" style={{ "--r": "7deg", animationDelay: "-2s" }}>Collierville, TN</span>
+      <span aria-hidden="true" className="sticker sticker-pink hc-fade pointer-events-none absolute z-[2] max-[859px]:right-[4%] max-[859px]:bottom-[calc(42svh-56px)] max-[859px]:[@media(max-height:700px)]:hidden min-[860px]:right-[38%] min-[860px]:top-[22%]" style={{ "--r": "-8deg" }}>Fresh pearls</span>
+      <span aria-hidden="true" className="sticker sticker-matcha hc-fade pointer-events-none absolute z-[2] max-[859px]:left-[4%] max-[859px]:bottom-[3svh] max-[859px]:[@media(max-height:700px)]:hidden min-[860px]:right-[6%] min-[860px]:bottom-[16%]" style={{ "--r": "7deg", animationDelay: "-2s" }}>Collierville, TN</span>
       {/* luminous mesh backdrop: each splash is painted once and only moved with transforms */}
       <div ref={meshRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {SPLASHES.map(([c, l, t, size, depth], k) => (
@@ -176,7 +176,7 @@ export default function HeroCup() {
         )}
       </div>
 
-      <div ref={contentRef} className="pointer-events-none relative z-10 flex w-full flex-col justify-center px-[var(--pad)] pb-14 pt-24 md:pt-[96px] max-[859px]:justify-start max-[859px]:pt-28 max-[859px]:pb-[min(340px,40svh)]" style={{ minHeight: "max(100svh, 640px)" }}>
+      <div ref={contentRef} className="pointer-events-none relative z-10 flex w-full flex-col justify-center px-[var(--pad)] pb-14 pt-24 md:pt-[96px] max-[859px]:justify-start max-[859px]:pt-28 max-[859px]:pb-[calc(42svh+16px)]" style={{ minHeight: "max(100svh, 640px)" }}>
         <p className="hc-fade m-0 mb-4 font-sans text-[15px] font-semibold text-ink">
           Collierville · open daily 11 AM – 10 PM ·{" "}
           <a href={`tel:${SHOP.tel}`} onClick={phoneClick} className="pointer-events-auto whitespace-nowrap text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-neon">{SHOP.phone}</a>

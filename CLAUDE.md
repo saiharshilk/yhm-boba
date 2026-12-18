@@ -117,6 +117,10 @@ no all-caps labels, no "→". Reference sites (inspiration only, never copy): Un
 Newmix Coffee, Santioni Spirits, Johnny Dirty Soda.
 
 ## Status and known gaps
+- Mobile overlap pass (Nov 24 2026): automated overlap scan (text/controls/stickers/cup boxes, clipped to scroll
+  containers) is clean at 360/375/390/414/430 and 375x667, plus intro, bag, counter ticket, receipt, QR and catering.
+  Hero content stops above the cup on phones, stickers hide on phones shorter than 700px, the showcase's giant type
+  sits behind the cup on phones. Before/after screenshots in screenshots/ (gitignored).
 - Color + showcase release (Nov 23 2026) builds clean. Headless Chromium 1440 + 375: showcase pills, arrow keys and
   touch swipe; showcase/mood CTAs load the Lab; counter pass tint + badge; "Call it in" copies the number with a
   toast on desktop; 6 Lookbook photos load; draw-call counting confirmed off-screen canvases render 0 frames.

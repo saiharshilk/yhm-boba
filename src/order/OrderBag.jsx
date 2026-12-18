@@ -179,11 +179,11 @@ export default function OrderBag() {
           </div>
           {hasUnpriced(items) && <p className="mt-1 text-right text-[13px] font-semibold text-oat-2">Plus items priced at the counter</p>}
           {mode === "pickup" && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" disabled={!items.length} className="pill pill-neon flex-1 justify-center"
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button type="button" disabled={!items.length} className="pill pill-neon col-span-2 justify-center"
                 onClick={() => { bagActions.close(); uiActions.openCounter({ lines: items.map(ticketLine), total: items.every((i) => i.price === null) ? null : total, unpriced: hasUnpriced(items), color: itemColor(items[0]) }); }}>Show at counter</button>
-              <a href={"tel:" + SHOP.tel} className="pill pill-ghost" onClick={phoneClick}>Call it in</a>
-              <button type="button" onClick={copy} disabled={!items.length} className="pill pill-ghost">{copied ? "Copied" : "Copy"}</button>
+              <a href={"tel:" + SHOP.tel} className="pill pill-ghost justify-center" onClick={phoneClick}>Call it in</a>
+              <button type="button" onClick={copy} disabled={!items.length} className="pill pill-ghost justify-center">{copied ? "Copied" : "Copy order"}</button>
             </div>
           )}
           <p className="mt-3 text-[12.5px] text-oat-3 leading-snug">No online checkout yet: show the ticket at the counter, or call the shop and read them your order.</p>

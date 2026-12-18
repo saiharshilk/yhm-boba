@@ -38,24 +38,6 @@ const ICONS = {
 export default function OurStory() {
   const root = useRef(null);
 
-  useEffect(() => {
-    if (reduceMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".story-line", {
-        yPercent: 105, duration: 1, ease: "power4.out", stagger: 0.08,
-        scrollTrigger: { trigger: ".story-title", start: "top 85%" },
-      });
-      gsap.from(".story-p", {
-        y: 24, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12,
-        scrollTrigger: { trigger: ".story-body", start: "top 85%" },
-      });
-      gsap.from(".story-pillar", {
-        y: 40, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12,
-        scrollTrigger: { trigger: ".story-pillars", start: "top 88%" },
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
 
   const [a, b] = STORY.title.split(". ");
   return (

@@ -7,7 +7,7 @@ let secret = false;
 try { secret = localStorage.getItem(SECRET_KEY) === "1"; } catch (e) {}
 
 export const INTRO_KEY = "yhm-seal-pierced";
-function introWillShow() {
+export function introWillShow() {
   if (typeof window === "undefined") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try { return sessionStorage.getItem(INTRO_KEY) !== "1"; } catch (e) { return true; }
@@ -16,7 +16,7 @@ function introWillShow() {
 let state = {
   labPick: null,      // { id, n }: n bumps so picking the same drink twice still fires
   secret,             // Poplar Midnight Tiger unlocked
-  introDone: !introWillShow(), // false while the "pierce the seal" intro is up
+  introDone: true,    // the "pierce the seal" gate is retired: the site opens straight onto the hero
   receipt: null,      // drink-card payload for the receipt modal, or null
   counter: null,      // "show at counter" ticket: { lines: [{ qty, name, detail }], total, unpriced, color }
   toast: null,        // { msg, n } short confirmation toast

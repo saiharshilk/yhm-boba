@@ -289,7 +289,7 @@ export default function DrinkLab() {
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5 text-[14px]">
                 <span className="text-oat-2">Or get it delivered:</span>
                 {[["DoorDash", SHOP.doordash, "#FF3008"], ["Uber Eats", SHOP.ubereats, "#06C167"], ["Grubhub", SHOP.grubhub, "#F63440"]].map(([n, href, dot]) => (
-                  <a key={n} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-oat underline decoration-oat/30 underline-offset-4 hover:decoration-neon">
+                  <a key={n} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-oat underline decoration-oat/30 underline-offset-4 hover:decoration-neon">
                     <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: dot }} />{n}
                   </a>
                 ))}

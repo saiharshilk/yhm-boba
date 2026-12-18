@@ -43,7 +43,7 @@ function MenuRow({ item, feature, added, onAdd, onAct, onLeave, onGo }) {
         <button type="button" data-cursor="ADD" aria-label={`Add ${item.name} to bag`}
           onClick={(e) => { e.stopPropagation(); onAdd(item); }}
           onFocus={(e) => e.stopPropagation()}
-          className={`grid h-10 w-10 shrink-0 self-center place-items-center rounded-full border text-[22px] leading-none transition-colors duration-300 ${added ? "border-matcha bg-matcha/20 text-matcha" : "border-oat/40 text-oat hover:border-neon hover:text-neon-2"}`}>
+          className={`grid h-11 w-11 shrink-0 self-center place-items-center rounded-full border text-[22px] leading-none transition-colors duration-300 ${added ? "border-matcha bg-matcha/20 text-matcha" : "border-oat/40 text-oat hover:border-neon hover:text-neon-2"}`}>
           {added ? (
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
           ) : "+"}

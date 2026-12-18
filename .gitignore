@@ -4,3 +4,4 @@ dist
 .claude/settings.local.json
 .vercel
 CLAUDE.local.md
+screenshots/

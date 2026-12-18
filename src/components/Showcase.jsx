@@ -95,7 +95,7 @@ export default function Showcase() {
       ))}
 
       {/* giant stacked type behind the cup */}
-      <div key={"big" + i} aria-hidden="true" className="sc-big pointer-events-none absolute inset-0 -z-[5] flex flex-col items-center justify-center text-center">
+      <div key={"big" + i} aria-hidden="true" className="sc-big pointer-events-none absolute inset-x-0 top-0 -z-[5] flex h-[calc(min(62svh,560px)+64px)] flex-col items-center justify-center text-center md:inset-0 md:h-auto">
         {s.big.map((line) => <span key={line} className="block">{line}</span>)}
       </div>
 
@@ -116,7 +116,7 @@ export default function Showcase() {
           <p className="m-0 mt-6 font-display text-[64px] font-bold leading-none tabular-nums">{s.n}<span className="text-[24px] font-medium opacity-70"> / 03</span></p>
         </div>
 
-        <div className="relative order-first h-[min(62svh,560px)] w-full min-w-0 md:order-2" style={{ transform: "rotate(-7deg)" }} data-cursor="DRAG">
+        <div className="relative order-first h-[min(62svh,560px)] w-full min-w-0 md:order-2" style={{ transform: "rotate(var(--cup-tilt, -7deg))" }} data-cursor="DRAG">
           <Suspense fallback={null}>
             <BobaCup className="h-full w-full" drink={drink} mode="lab" sweetness={100} ice="less" toppings={CUP_TOPPINGS[drink.id] || []} />
           </Suspense>

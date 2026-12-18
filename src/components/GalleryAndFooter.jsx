@@ -829,7 +829,7 @@ export function Footer() {
             />
           </div>
           <p className="m-0 mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
-            <a href={SHOP.maps} target="_blank" rel="noopener noreferrer" className="font-semibold text-oat underline decoration-oat/30 underline-offset-4 hover:decoration-neon">Open in Google Maps</a>
+            <a href={SHOP.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-oat underline decoration-oat/30 underline-offset-4 hover:decoration-neon">Open in Google Maps</a>
             <span className="text-oat-2">{SHOP.address}</span>
           </p>
         </div>

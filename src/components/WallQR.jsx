@@ -26,7 +26,7 @@ export default function WallQR({ opener, onClose }) {
   return (
     <div className="fixed inset-0 z-[150] flex items-start justify-center overflow-y-auto bg-[rgba(35,23,18,.55)] px-4 py-10 backdrop-blur-sm sm:items-center"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }} data-native-scroll>
-      <div ref={box} role="dialog" aria-modal="true" aria-labelledby="qr-title" className="tactile relative w-full max-w-[420px] rounded-card p-6 text-center sm:p-8">
+      <div ref={box} role="dialog" aria-modal="true" aria-labelledby="qr-title" className="tactile relative w-full max-w-[420px] rounded-card px-6 pb-6 pt-14 text-center sm:px-8 sm:pb-8 sm:pt-14">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-ink">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
         </button>
